@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --color-canvas: #F6F7F5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF1EE;
+  --color-ink: #172122;
+  --color-ink-muted: #526162;
+  --color-line: #DCE2DE;
+  --color-accent: #0F5246;
+  --color-accent-hover: #0B3F36;
+  --color-accent-soft: #E6F2EF;
+  --color-gold: #B87500;
+  --color-gold-soft: #FDF4E1;
+  --color-correct: #0C7458;
+  --color-correct-soft: #E5F5F0;
+  --color-wrong: #B9322A;
+  --color-wrong-soft: #FCECEB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth 3D flashcard flip using compositor-only transform */
+.flashcard-scene {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle pop feedback animation for answers and streaks */
+@keyframes soft-pop {
+  0% {
+    transform: scale(0.985);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shake-subtle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.animate-soft-pop {
+  animation: soft-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shake-subtle {
+  animation: shake-subtle 0.2s ease-in-out;
+}
+
+/* Hide scrollbars cleanly where horizontal tab strips appear on small screens */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner,
+  .animate-soft-pop,
+  .animate-shake-subtle {
+    animation: none !important;
+    transition: none !important;
+  }
+}
